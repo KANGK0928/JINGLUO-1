@@ -1,0 +1,76 @@
+# ------------------------------------------------------------------------
+# Copyright (c) 2023 CandleLabAI. All Rights Reserved.
+# ------------------------------------------------------------------------
+# general settings
+name: LIVENet
+model_type: LLIE
+
+datasets:
+  train:
+    name: Lolv1
+    low_images: /content/local_data/our485/low 
+    normal_images: /content/local_data/our485/high
+
+    img_size_h: 256
+    img_size_w: 256
+
+    # data loader
+    use_shuffle: true
+    batch_size: 6   #修改原2
+    
+    num_workers: 2
+
+  val:
+    name: Lolv1
+    low_images: /content/local_data/eval15/low
+    normal_images: /content/local_data/eval15/high
+
+    
+    img_size_h: 256
+    img_size_w: 256
+
+    use_shuffle: false
+    batch_size: 2
+
+    #修改num_workers
+    num_workers: 2
+
+model:
+  gray:
+    in_nc: 3
+    out_nc: 1
+  tranmission_map:
+    in_nc: 3
+    out_nc: 1
+  atmospheric_light:
+    in_nc: 3
+    out_nc: 3
+  refiner:
+    in_nc: 3
+    out_nc: 3
+  channel_prior_kernel: 1
+  tmin: 0.15
+  omega: 0.75
+  alpha: 0.4
+
+# path
+path:
+  checkpoint_gen_network: "/content/drive/MyDrive/Colab Notebooks/LIVENET-WACV-2024-main/checkpoints/best_gen.pth"
+  checkpoint_ref_network: "/content/drive/MyDrive/Colab Notebooks/LIVENET-WACV-2024-main/checkpoints/best_refine.pth"
+  log_file: "/content/drive/MyDrive/Colab Notebooks/LIVENET-WACV-2024-main/logs/app.log"  # 对齐你的实际app.log路径
+  train_logs: "/content/logs/train"  # 改为本地
+  val_logs: "/content/logs/val"      # 改为本地
+
+# training settings
+train:
+  manual_seed: 42
+  optim:
+    type: Adam
+    lr: 3e-4
+  epochs: 200  #修改原1000
+  save_checkpoint: true
+  load_checkpoint: false
+
+  metrics:
+    psnr: true
+    ssim: true
